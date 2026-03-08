@@ -1,0 +1,87 @@
+{
+  "version": "1.0",
+  "owner": "platform-engineering",
+  "description": "Baseline guardrail policy for omni agent operations.",
+  "rules": [
+    {
+      "name": "deny-dangerous-mcp-delete",
+      "event": "mcp.call",
+      "action": "deny",
+      "message": "Dangerous MCP delete operations are blocked by default.",
+      "mode": "all",
+      "enabled": true,
+      "conditions": [
+        {
+          "field": "tool_name",
+          "op": "in",
+          "value": [
+            "delete_file",
+            "delete_directory",
+            "run_shell",
+            "shell_exec"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "deny-excessive-ai-tokens",
+      "event": "ai.*",
+      "action": "deny",
+      "message": "max_tokens above 2000 is blocked.",
+      "mode": "all",
+      "enabled": true,
+      "conditions": [
+        {
+          "field": "max_tokens",
+          "op": "gt",
+          "value": 2000
+        }
+      ]
+    },
+    {
+      "name": "warn-high-temperature",
+      "event": "ai.*",
+      "action": "warn",
+      "message": "High temperature may reduce deterministic outputs.",
+      "mode": "all",
+      "enabled": true,
+      "conditions": [
+        {
+          "field": "temperature",
+          "op": "gt",
+          "value": 0.8
+        }
+      ]
+    },
+    {
+      "name": "deny-empty-goal-agents",
+      "event": "agents.run",
+      "action": "deny",
+      "message": "Agent runs require a non-empty goal.",
+      "mode": "all",
+      "enabled": true,
+      "conditions": [
+        {
+          "field": "goal",
+          "op": "eq",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "name": "deny-empty-goal-skills",
+      "event": "skills.run",
+      "action": "deny",
+      "message": "Skill runs require a non-empty goal.",
+      "mode": "all",
+      "enabled": true,
+      "conditions": [
+        {
+          "field": "goal",
+          "op": "eq",
+          "value": ""
+        }
+      ]
+    }
+  ]
+}

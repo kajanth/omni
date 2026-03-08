@@ -1,0 +1,10 @@
+# Core package install
+-e .
+
+# Dependencies declared in pyproject.toml
+argcomplete>=3.6.0
+ruff>=0.15.5
+
+# Non-pip runtime tools required by some features:
+# - fzf (required for omni fzf workflows)
+# - AWS CLI v2 (required for Bedrock provider in omni ai/skills/flow)

@@ -1,0 +1,85 @@
+{
+  "name": "openclaw-runtime-bridge",
+  "version": "0.1.0",
+  "description": "Draft bridge plugin for OpenClaw runtime-dependent skills in omni.",
+  "commands": [
+    {
+      "name": "openclaw.healthcheck.audit",
+      "description": "Run OpenClaw security audit (deep mode by default).",
+      "command": "openclaw security audit --deep {args}"
+    },
+    {
+      "name": "openclaw.healthcheck.status",
+      "description": "Check OpenClaw status and update status.",
+      "command": "openclaw status --deep && openclaw update status"
+    },
+    {
+      "name": "openclaw.voice-call.call",
+      "description": "Initiate a voice call through OpenClaw voicecall plugin.",
+      "command": "openclaw voicecall call {args}"
+    },
+    {
+      "name": "openclaw.voice-call.status",
+      "description": "Check status of an OpenClaw voice call.",
+      "command": "openclaw voicecall status {args}"
+    },
+    {
+      "name": "openclaw.canvas.exec",
+      "description": "Run OpenClaw canvas command directly for present/hide/navigate/snapshot workflows.",
+      "command": "openclaw canvas {args}"
+    },
+    {
+      "name": "openclaw.coding-agent.exec",
+      "description": "Run a delegated coding-agent command via OpenClaw shell/session runtime.",
+      "command": "openclaw shell {args}"
+    },
+    {
+      "name": "openclaw.gh-issues.exec",
+      "description": "Execute GitHub issue orchestration through OpenClaw skill runtime.",
+      "command": "openclaw skill run gh-issues -- {args}"
+    },
+    {
+      "name": "openclaw.message.exec",
+      "description": "Execute OpenClaw message tool actions for bluebubbles/discord/slack channels.",
+      "command": "openclaw message {args}"
+    }
+  ],
+  "skills": [
+    {
+      "name": "openclaw-canvas-bridge",
+      "description": "Bridge skill for canvas actions when OpenClaw runtime is installed.",
+      "instructions": "Use plugin command openclaw.canvas.exec with explicit action and node arguments. If unavailable, ask the user to install OpenClaw runtime and enable canvas host.",
+      "tags": ["bridge", "openclaw", "canvas"]
+    },
+    {
+      "name": "openclaw-communications-bridge",
+      "description": "Bridge skill for BlueBubbles/Discord/Slack message actions.",
+      "instructions": "Use plugin command openclaw.message.exec with explicit channel and action payload. If OpenClaw message tool is unavailable, fall back to channel-native CLIs/APIs.",
+      "tags": ["bridge", "openclaw", "messaging"]
+    },
+    {
+      "name": "openclaw-healthcheck-bridge",
+      "description": "Bridge skill for OpenClaw healthcheck and security audits.",
+      "instructions": "Run openclaw.healthcheck.audit and openclaw.healthcheck.status commands. Keep actions read-only unless user explicitly approves state-changing steps.",
+      "tags": ["bridge", "openclaw", "security"]
+    },
+    {
+      "name": "openclaw-voice-call-bridge",
+      "description": "Bridge skill for OpenClaw voice-call plugin workflows.",
+      "instructions": "Use openclaw.voice-call.call and openclaw.voice-call.status plugin commands. Require explicit destination and message before initiating outbound calls.",
+      "tags": ["bridge", "openclaw", "voice"]
+    },
+    {
+      "name": "openclaw-coding-agent-bridge",
+      "description": "Bridge skill for coding-agent orchestration through OpenClaw sessions.",
+      "instructions": "Use openclaw.coding-agent.exec for session/spawn workflows when OpenClaw runtime is available. Otherwise use native omni commands and plugins.",
+      "tags": ["bridge", "openclaw", "agents"]
+    },
+    {
+      "name": "openclaw-gh-issues-bridge",
+      "description": "Bridge skill for gh-issues orchestration through OpenClaw runtime.",
+      "instructions": "Use openclaw.gh-issues.exec with owner/repo and filters. If unavailable, run equivalent GitHub workflow with gh and curl directly.",
+      "tags": ["bridge", "openclaw", "github"]
+    }
+  ]
+}

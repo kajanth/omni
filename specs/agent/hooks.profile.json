@@ -1,0 +1,51 @@
+{
+  "profile": "sre-engineering-generic-v1",
+  "description": "Example hook profile for omni command lifecycle automation.",
+  "hooks": [
+    {
+      "name": "audit-all-pre",
+      "event": "*",
+      "phase": "pre",
+      "command": "echo [%DATE% %TIME%] pre %OMNI_HOOK_EVENT% >> %USERPROFILE%\\.omni\\hook_audit.log",
+      "enabled": false,
+      "stop_on_error": false,
+      "timeout_seconds": 10
+    },
+    {
+      "name": "audit-all-post",
+      "event": "*",
+      "phase": "post",
+      "command": "echo [%DATE% %TIME%] post %OMNI_HOOK_EVENT% status=%OMNI_HOOK_STATUS% >> %USERPROFILE%\\.omni\\hook_audit.log",
+      "enabled": false,
+      "stop_on_error": false,
+      "timeout_seconds": 10
+    },
+    {
+      "name": "guard-mcp-dangerous-tools",
+      "event": "mcp.call",
+      "phase": "pre",
+      "command": "python -c \"import os,json,sys; ctx=json.loads(os.getenv('OMNI_HOOK_CONTEXT','{}')); tool=str(ctx.get('tool_name','')).lower(); deny={'delete_file','delete_directory','run_shell','shell_exec'}; sys.exit(1 if tool in deny else 0)\"",
+      "enabled": false,
+      "stop_on_error": true,
+      "timeout_seconds": 10
+    },
+    {
+      "name": "guard-ai-token-budget",
+      "event": "ai.*",
+      "phase": "pre",
+      "command": "python -c \"import os,json,sys; ctx=json.loads(os.getenv('OMNI_HOOK_CONTEXT','{}')); v=ctx.get('max_tokens',0); sys.exit(0 if not isinstance(v,int) or v<=2000 else 1)\"",
+      "enabled": false,
+      "stop_on_error": true,
+      "timeout_seconds": 10
+    },
+    {
+      "name": "notify-nonzero-exit",
+      "event": "*",
+      "phase": "post",
+      "command": "if not \"%OMNI_HOOK_STATUS%\"==\"0\" echo omni command failed: %OMNI_HOOK_EVENT% status=%OMNI_HOOK_STATUS%",
+      "enabled": false,
+      "stop_on_error": false,
+      "timeout_seconds": 10
+    }
+  ]
+}

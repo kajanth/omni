@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omni-swissknife"
+version = "0.3.0"
+description = "Swissknife CLI with fzf workflows, AI agents, built-in tools, and MCP access"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "omni contributors" }]
+dependencies = [
+    "argcomplete>=3.6.0",
+    "ruff>=0.15.5",
+]
+
+[project.scripts]
+omni = "omnitool.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["omnitool*"]

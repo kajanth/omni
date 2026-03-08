@@ -1,0 +1,42 @@
+OMNI AGENT RUNTIME REQUIREMENTS
+===============================
+
+1. Purpose
+
+- Provide a portable requirements artifact for omni agent-oriented usage.
+- Define baseline capabilities and non-goals for provider-agnostic execution.
+
+1. Functional Requirements
+
+- Must support AI providers: gemini, claude, bedrock.
+- Must support reusable skills with builtin + file + plugin sources.
+- Must support command lifecycle hooks with pre/post phases and event matching.
+- Must support guardrail policies with deny/warn semantics.
+- Must support MCP over stdio for tools/list, ping, and call operations.
+- Must support plugin extension points: commands, skills, context providers, hooks.
+- Must support profiles that override runtime defaults.
+- Must support flow pipelines that chain context, skill, ai, tool, mcp, plugin-command, and command steps.
+
+1. Safety and Control Requirements
+
+- Guardrails evaluate before command execution unless disabled.
+- Hooks can be non-blocking or blocking via stop_on_error.
+- Blocking policy decisions must fail command execution with non-zero status.
+- User can disable automation with --no-hooks and --no-guardrails.
+
+1. Operability Requirements
+
+- All user data should default under ~/.omni unless overridden.
+- Command output should be stdout; warnings/errors should be stderr.
+- JSON outputs should be ASCII-safe and parseable.
+
+1. Compatibility Requirements
+
+- Runtime Python version: >= 3.10.
+- Bedrock runtime uses AWS CLI invocation and inherited AWS auth chain.
+
+1. Non-Goals
+
+- No hard dependency on external orchestration frameworks.
+- No provider-specific prompt lock-in.
+- No server-side state requirement.
